@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "mira",
+  "name": "Mira",
+  "designRevision": "1.0.0",
+  "role": "Protagonist — lantern-workshop kid, rooftop star-catcher",
+  "personality": {
+    "traits": ["observant", "quick", "gentle"],
+    "goal": "Catch the escaped paper star before the wind takes it.",
+    "fear": "Being too slow (she leaps before she's sure she can reach).",
+    "voice": "Silent in ep-001 (visual short).",
+    "actingSignature": "Eyes lead, head follows; whole-body commitment (deep bend to set things down, arms swung fully back before a leap)."
+  },
+  "proportions": {
+    "heightUnits": 7.0,
+    "headUnits": 1.0,
+    "shoulderWidthUnits": 1.55,
+    "silhouetteNotes": "Teal twin-tails with coral bows + ahoge, mustard coat with flared skirt, teal backpack, navy leggings, cream/coral sneakers. Tall-thin kid proportions; legs 332u of ~780u total.",
+    "frontTurnaround": "rendered by src/character.py Head (ellipsoid rx=92 ry=112 rz=88) at yaw 0/25/50/65 in QA"
+  },
+  "palette": {
+    "outline": "#221E34", "skinBase": "#F0C298", "skinShadow": "#D69E76",
+    "hairBase": "#175E63", "hairShadow": "#0E3E45", "hairHighlight": "#3FA7A0",
+    "eyeBase": "#7A4A21", "eyeShadow": "#244866", "eyeHighlight": "#FFF4EB",
+    "costumeBase": "#F2A93B", "costumeShadow": "#D28522", "accent": "#FF6B57"
+  },
+  "artSource": {
+    "format": "code-authored rig (src/character.py): sampled smooth-curve polygons, ellipsoid surface-attached face, 2-bone IK limbs, SS=2 supersampled sprite",
+    "file": "src/character.py",
+    "namedLayers": ["backpack", "pigtail-far", "hair-back", "pigtail-near", "leg-far", "leg-near", "coat-skirt", "torso", "neck", "head-base", "ears", "blush", "eyes/brows/nose/mouth", "hair-front", "side-locks", "ahoge", "arm-far", "arm-near"]
+  },
+  "rig": {
+    "root": "root (ground point under hips, stage z=0)",
+    "bonesOrPivots": ["hips", "spine(lean)", "chest", "neck", "head(yaw/pitch/roll)", "jaw(via mouth open)", "upper-arm-near/far", "forearm-near/far", "hand-near/far (grip/reach/cradle/relax)", "thigh-near/far (IK)", "shin-near/far", "foot-near/far (pitch by gait phase)", "pigtails x2 (analytic lag)", "ahoge (lag)", "backpack (bounce lag)", "coat skirt (flare track)"],
+    "anchors": {
+      "faceSurface": "ellipsoid surf(u,v)+normal offset 2.2u; iris/blush = tangent patches; silhouette = true support-point outline (see qa-report)",
+      "gripStar": "ribbon top loop at star centre + (0,-58); near-hand IK target offset (-8,+10) = finger wrap",
+      "gripCan": "handle top at hand+(4,+54) until release f118"
+    }
+  },
+  "expressionLibrary": ["neutral", "curious(watch star)", "surprised", "determined(run)", "effort(leap, open mouth)", "happy-closed-eyes", "presenting-smile"],
+  "visemes": ["REST", "AA(open leap)"],
+  "poseLibrary": ["stand-watering", "bend-setdown", "run-cycle(distance-locked gait)", "crouch-anticipation", "leap-tuck-reach", "catch-grip", "land-absorb", "cradle-present"],
+  "motionProfile": {
+    "defaultExposure": 1,
+    "eyeExposure": 1,
+    "cameraExposure": 1,
+    "secondaryMotion": ["pigtails: analytic lag from head history (f-6 sample, clamped)", "ahoge: same lag", "backpack: bounce from hip history", "coat flare: keyed track + gust"],
+    "idleCycle": "none — no looping idle; every held pose carries camera/secondary evolution"
+  },
+  "signatureProps": ["paper-star-lantern (caught)", "watering-can (set down f118)", "teal backpack"],
+  "costumeVariants": ["mustard coat (ep-001 default)"],
+  "continuityNotes": ["Twin-tails + coral bows are the identity silhouette at distance.", "Face must stay surface-attached at yaw 0..65 (QA tested)."]
+}

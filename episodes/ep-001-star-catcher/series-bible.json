@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "2.0.0",
+  "seriesId": "rooftop-star-runner",
+  "title": "Rooftop Star Runner",
+  "channelContext": {
+    "niche": "Original 2.5D anime shorts (code-authored, no image/video generation models)",
+    "audience": "Vertical-video_short-form viewers; all-ages, dialogue-free visual stories",
+    "contentPromise": "A 20-second complete micro-story per episode: character, objective, obstacle, payoff.",
+    "tone": ["warm", "playful", "quietly magical"],
+    "contentBoundaries": ["No licensed characters/music", "No text-to-image/video assets", "Original synth audio only"]
+  },
+  "premise": "Mira lives above her family's rooftop lantern workshop. In monsoon season the paper star lanterns keep slipping their lines on the wind — and Mira is the only one fast enough to catch them before the storm takes them.",
+  "genre": "slice-of-life fantasy micro-short",
+  "theme": "attention and care: catching something small before it's gone",
+  "visualIdentity": {
+    "style": "original 2.5D code-authored anime (perspective-projected layered planes + rigged sprite)",
+    "aspectRatio": "9:16",
+    "resolution": [1080, 1920],
+    "fps": 30,
+    "linework": "ink indigo outlines, cel shadow planes, crisp origami facets for paper props",
+    "shadowLanguage": "flat cel planes motivated by a warm dawn key from the right",
+    "paletteTokens": {"hairTeal": "#175E63", "coatMustard": "#F2A93B", "coral": "#FF6B57", "skin": "#F0C298", "starGold": "#FCD278"},
+    "cameraGrammar": "Catmull-Rom C1 paths, motivated push-ins, cuts on eyeline/action",
+    "recurringMotifs": ["glowing paper star", "wet rooftop puddles", "string lights", "twin-tails + backpack lag"]
+  },
+  "characters": [{"$ref": "character-mira.json"}],
+  "locations": [{"id": "rooftop-workshop-terrace", "notes": "Lantern workshop rooftop: parapet, water tank, hut, clothesline, potted plants, wet tile floor with puddles, dawn city beyond."}],
+  "props": [
+    {"id": "paper-star-lantern", "notes": "Origami star, warm glow, ribbon tails; grip anchor = top loop."},
+    {"id": "watering-can", "notes": "Blue metal can; Mira sets it down at ep-001 f118, remains on the tiles."}
+  ],
+  "worldRules": [
+    "Stars are paper lanterns with a soft inner light; a caught star 'answers' other stars with a pulse (seeded in ep-001's final beat).",
+    "Wind gusts arrive after rain at dawn; loose lanterns can escape their lines."
+  ],
+  "timeline": [{"episodeId": "ep-001-star-catcher", "title": "Star-Catcher", "frames": "0-599"}],
+  "relationships": [],
+  "openThreads": ["Why did the caught star pulse brighter at the very end?", "More festival stars are loose on the wind tonight."],
+  "canonRevision": "1.0.0 — PROVISIONAL: created 2026-12-26 from a delegated 'surprise me' brief; treat as a pilot, not adopted channel canon."
+}

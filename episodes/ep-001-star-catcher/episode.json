@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "ep-001-star-catcher",
+  "seriesId": "rooftop-star-runner",
+  "part": 1,
+  "title": "Star-Catcher",
+  "previousPartId": null,
+  "nextHook": "At the final hold the caught star pulses once, brighter than before — as if answering something off-screen. More lanterns are loose on the wind (see continuity-update.json unresolvedThreads).",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationFrames": 600,
+  "durationSeconds": 20,
+  "canonRevision": "1.0.0",
+  "contentBriefSource": "User instruction 2026-12-26: 'Install this skill and using the skill make me a 20 second animation. Surprise me!' — premise delegated to the agent (skill user-content gate: user explicitly requested a surprise, so an original premise was invented for this episode; not channel canon until adopted).",
+  "scenes": [
+    {
+      "id": "scene-01-rooftop-dawn",
+      "startFrame": 0,
+      "endFrame": 600,
+      "locationId": "rooftop-workshop-terrace",
+      "timeOfDay": "dawn, just after rain",
+      "environmentState": {"wetTiles": true, "puddles": true, "windGustFrames": "48-125"},
+      "shots": [
+        {"$ref": "shot.json#shot-001"},
+        {"$ref": "shot.json#shot-002"},
+        {"$ref": "shot.json#shot-003"}
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-001",
+      "startFrame": 0, "endFrame": 150,
+      "dramaticPurpose": "Establish Mira, the rooftop, and the glowing paper star on the clothesline; a gust tears it free and she gives chase.",
+      "shotSize": "wide",
+      "camera": {"projection": "perspective (FOCAL=1400px)", "path": "CatmullRom keys (0:(640,975,1400) -> 149:(768,945,1310)) slow push-in, evaluated every frame"},
+      "keyBeats": [
+        {"frame": 48, "beat": "gust hits; star lantern swings on its string"},
+        {"frame": 66, "beat": "eyes lead, head tracks the star up"},
+        {"frame": 84, "beat": "string releases; star sails top-right out of frame"},
+        {"frame": 95, "beat": "Mira bends (lean 64deg, hip dip) and sets the watering can down, IK grip to frame 118"},
+        {"frame": 118, "beat": "can released to the ground (rest pos x=982); she straightens into a turn"}
+      ]
+    },
+    {
+      "id": "shot-002",
+      "startFrame": 150, "endFrame": 360,
+      "dramaticPurpose": "Tracking chase: distance-locked run with planted stance feet closes the gap to the dipping star (gap 887 -> 370 stage units).",
+      "shotSize": "medium-wide tracking",
+      "camera": {"path": "CatmullRom following midpoint(runner, star); dolly push-in 1560->1230 as the gap closes"},
+      "keyBeats": [
+        {"frame": 150, "beat": "cut on movement/eyeline; already running, star ahead-right in frame"},
+        {"frame": 165, "beat": "full stride; stance feet world-locked (skate = 0 by construction), arm counter-swing gait-coupled"},
+        {"frame": 270, "beat": "star dips toward a puddle; gap visibly closing"},
+        {"frame": 352, "beat": "deceleration: final adjustment step into the crouch"}
+      ]
+    },
+    {
+      "id": "shot-003",
+      "startFrame": 360, "endFrame": 600,
+      "dramaticPurpose": "Leap, catch, landing absorption and the emotional payoff: she presents the glowing star, eyes closing in a happy smile, then opening to camera.",
+      "shotSize": "medium push-in to hero framing",
+      "camera": {"path": "CatmullRom (360:(2640,1025,1160) -> 599:(2855,948,945)); tilts up for the leap, settles for the hold"},
+      "keyBeats": [
+        {"frame": 385, "beat": "crouch anticipation: hips drop, arms swing back, eyes on star"},
+        {"frame": 400, "beat": "takeoff: parabolic flight, apex f433 (+228 units)"},
+        {"frame": 442, "beat": "CATCH: near hand IK meets the star ribbon anchor; grip holds for the rest of the shot (error 12.8u = finger-wrap offset)"},
+        {"frame": 466, "beat": "landing both feet planted; hip absorbs 334->228 by f486"},
+        {"frame": 505, "beat": "far hand joins under the star (two-hand cradle)"},
+        {"frame": 530, "beat": "happy closed-eye smile (eye_open 0.12) as the star pulses"},
+        {"frame": 586, "beat": "eyes open to viewer for the final beat; camera settles"}
+      ]
+    }
+  ],
+  "dialogueCues": [],
+  "audioCues": [
+    {"id": "cue-001pad", "type": "music-pad", "frames": "0-600"},
+    {"id": "cue-002pluck", "type": "music-pluck-melody", "frames": "20-560"},
+    {"id": "cue-003wind", "type": "ambience-gust-bed", "frames": "0-600, envelope peaks 48-125"},
+    {"id": "cue-004can", "type": "foley-can-clink", "frame": 118},
+    {"id": "cue-005steps", "type": "foley-footsteps-splash", "frames": "foot_contacts() 175..466"},
+    {"id": "cue-006whoosh", "type": "fx-leap-whoosh", "frame": 400},
+    {"id": "cue-007catch", "type": "fx-catch-chime-arpeggio", "frame": 442},
+    {"id": "cue-008settle", "type": "music-pluck-reprise", "frames": "483-560"}
+  ],
+  "continuityPreflight": [
+    "Original premise (no demo reuse): the skill's Paper Crane episode is a technical reference only and is NOT used here.",
+    "No image/video generation models: all art is code-authored (Pillow polygons/splines, synthesized audio).",
+    "Single 2.5D renderer path (perspective-projected layered planes + rigged sprite at z=0)."
+  ],
+  "continuityUpdatePath": "continuity-update.json"
+}

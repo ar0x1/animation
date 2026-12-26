@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "2.0.0",
+  "episodeId": "ep-001-star-catcher",
+  "status": "conditional-pass",
+  "render": {
+    "sourceRevision": "arena/8d958485-animation (see AUDIT.md; skill installed at .agents/skills/anime-shorts-production)",
+    "renderer": "custom deterministic 2.5D projector + Pillow sprite rig (src/renderer.py, src/character.py)",
+    "rendererVersion": "Pillow 13.0.0, NumPy 2.4.6, imageio-ffmpeg ffmpeg 9.0.2, Python 3.11.2",
+    "resolution": [1080, 1920],
+    "fps": 30,
+    "expectedFrames": 600,
+    "actualFrames": 600,
+    "durationSeconds": 20.0,
+    "videoCodec": "h264 (High), yuv420p, 7223 kb/s",
+    "audioCodec": "aac LC, 48 kHz stereo, 162 kb/s",
+    "audioSampleRate": 48000
+  },
+  "checks": {
+    "manifestsValidated": true,
+    "deterministicRepeatFrameTest": true,
+    "fullVideoPlaybackReviewed": false,
+    "nativeResolutionDetailsReviewed": true,
+    "motionReviewedNormalSpeed": false,
+    "motionReviewedFrameByFrame": true,
+    "cutBoundariesReviewed": true,
+    "audioListened": false,
+    "exportMetadataVerified": true
+  },
+  "inspectionEvidence": {
+    "decodedMp4FramesChecked": [0, 60, 100, 105, 118, 160, 200, 210, 220, 255, 260, 290, 330, 331, 360, 375, 390, 400, 433, 442, 455, 466, 470, 485, 500, 520, 560, 599],
+    "fullResCropsInspected": ["head/face f200+f260 (profile, yaw~47)", "hand grip f599", "crouch f390", "leap tuck f433", "opening f30"],
+    "automatedMeasurements": {
+      "faceSurface": {"posesTested": 12, "anchorsChecked": 72, "worstEllipsoidResidual": 0.0503, "featuresOutsideSilhouetteRaw": 13, "drawnOutsideSilhouette": 0, "note": "raw far-eye/brow anchors graze outside the silhouette at yaw>=50; render clips feature layer to head-silhouette mask"},
+      "footSkateMax_uPerFrame_stance165_340": 0.0,
+      "grip": {"canGripMaxErr_f0_117": 0.0, "starGripMaxErr_f442_599_wristToAnchor": 12.81},
+      "camera": {"maxSpeed_uPerFrame": 8.98, "maxAccel_uPerFrame2_withinShots": 0.204},
+      "deterministicRepeatFrames": {"0": true, "137": true, "442": true, "599": true},
+      "decodedVideoFrames": 600,
+      "consecutiveDuplicateFrames": 0,
+      "audioPeak_dBFS": -1.0,
+      "audioMean_dBFS": -21.2,
+      "audioManifestValidator": "PASS (skill validate_audio_manifest.py) — 1 original-synthesis asset, CC0-1.0"
+    },
+    "honestyNotes": [
+      "fullVideoPlaybackReviewed=false and audioListened=false: the agent inspected dense decoded-frame samples (listed above), numeric motion traces (pose_at per-frame), and waveform statistics, but could not literally watch motion at speed or listen. The exported MP4 is the deliverable for that final human check.",
+      "motionReviewedFrameByFrame=true refers to critical ranges inspected as full-resolution stills (set-down f95-139, chase f200/260, crouch f375-399, leap/catch f433-442, landing f466-486)."
+    ]
+  },
+  "score": {
+    "storyAndStaging": 9,
+    "characterArtAndConsistency": 15,
+    "actingAndMotion": 21,
+    "cameraAndDepth": 13,
+    "environmentLightingMaterials": 8,
+    "soundAndFinishing": 9,
+    "technicalExport": 10,
+    "total": 85,
+    "rationale": "Complete readable arc with verified contacts/grips/face attachment and exact export metadata. Below the skill's 90 polish target: character is a stylized code sprite (mitten/bump hands, flat hair panels) rather than a subdivided mesh; materials are flat cel colours; run cycle is distance-locked procedural gait rather than hand-keyed breakdowns."
+  },
+  "defects": [
+    {"id": "D1", "found": "star out of frame during most of the chase (gap > visible width)", "fix": "retimed star flight + S2 camera midpoint framing with gap-closing push-in; verified star in frame f150-359", "status": "fixed"},
+    {"id": "D2", "found": "face features spilling outside head silhouette at yaw>=45 (far eye)", "fix": "true support-point silhouette outline + feature-layer mask clipping", "status": "fixed"},
+    {"id": "D3", "found": "bangs polygon self-crossing (dark band across eyes)", "fix": "corrected winding; hairline raised so brows show", "status": "fixed"},
+    {"id": "D4", "found": "crouch feet both behind hips -> shins lying on ground (sitting look)", "fix": "explicit straddled crouch targets + final adjustment step arc", "status": "fixed"},
+    {"id": "D5", "found": "sky stripe leaking below ground front edge at far dolly; flipped polygons when front edge crossed camera plane", "fix": "ground front edge rides camera near plane (170u ahead), tile bands aligned to it", "status": "fixed"},
+    {"id": "D6", "found": "uniform Catmull-Rom velocity spike at unevenly-spaced keys (f331)", "fix": "time-aware Hermite tangents (value-per-frame); within-shot accel now 0.204 u/f^2", "status": "fixed"},
+    {"id": "D7", "found": "reach-mode fingers rendered as black combs (ink outline ate the finger polygons)", "fix": "outline=None on finger shapes", "status": "fixed"},
+    {"id": "D8", "found": "encoder padded width 1080->1088", "fix": "macro_block_size=8; re-rendered at exact 1080x1920", "status": "fixed"}
+  ],
+  "repairs": ["See defects[] — all fixed in src/timeline.py, src/character.py, src/renderer.py and re-rendered; final MP4 decoded and re-inspected after repairs."],
+  "criticalFailures": [],
+  "knownLimitations": [
+    "Character is a 2.5D layered sprite rig, not a subdivided 3D mesh: hands are palm + finger-bump construction; hair masses are smooth sampled panels.",
+    "Profile nose is a subtle surface line (no silhouette bump); far eye at high yaw is clipped thin at the silhouette edge.",
+    "Run cycle is distance-locked procedural gait with exact stance planting, but swing poses are not hand-keyed breakdown drawings.",
+    "Environment materials are flat cel colours (no specular/roughness response); puddle reflections are two-tone ellipses, not mirrored geometry.",
+    "Ground plane uses a camera-relative near clip for its front edge (infinite-plane approximation).",
+    "Audio is fully synthesized (simple oscillator timbres); rights are clean but fidelity is stylized.",
+    "Full-speed motion playback and headphone listening not performed by the agent (see inspectionEvidence.honestyNotes) — pending human review of the delivered MP4."
+  ],
+  "finalDecision": "CONDITIONAL PASS (85/100, zero critical failures): a complete, deterministic, rights-clean 20s short that meets the skill's hard gates (2.5D only, no generation models, surface-attached face, no foot skate, exact grips, C1 camera, 600/600 frames). Below the 90/100 polish target — recommend a human watch-through and, if adopted as a series pilot, a revision pass on hands/hair detail per the skill's character standards before ep-002."
+}

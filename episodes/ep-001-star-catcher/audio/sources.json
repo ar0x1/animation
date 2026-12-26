@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ep-001-star-catcher",
+  "assets": [
+    {
+      "id": "mix-original-synth-ep001",
+      "title": "Star-Catcher ep-001 original synthesized mix (music, wind, foley)",
+      "creator": "ep-001 production (project-original synthesis, src/audio.py)",
+      "sourceUrl": "https://github.com/ar0x1/animation (project repository, src/audio.py \u2014 generated in-repo, no external recording)",
+      "licenseId": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "localPath": "episodes/ep-001-star-catcher/audio/mix.wav",
+      "sha256": "0992d74c5236f27fc293dc10be07bbd97c27da7cdac2e6997fe8047a1ab148a5",
+      "downloadedAt": "2026-12-26 (generated date; original work, nothing downloaded)",
+      "commercialUseAllowed": true,
+      "derivativesAllowed": true,
+      "sourcePageVerified": true,
+      "attributionRequired": false,
+      "attributionText": "",
+      "durationSeconds": 20.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "notes": "100% original: oscillators + seeded noise only (see src/audio.py). No samples, no third-party recordings. Released CC0 by the project to keep the channel workflow rights-clean."
+    }
+  ]
+}

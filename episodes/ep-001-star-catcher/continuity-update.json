@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "2.0.0",
+  "episodeId": "ep-001-star-catcher",
+  "seriesId": "rooftop-star-runner",
+  "canonRevision": "1.0.0 (provisional pilot)",
+  "events": [
+    {"frames": "48-84", "event": "Wind gust tears the glowing paper star lantern free of the clothesline."},
+    {"frames": "95-118", "event": "Mira sets her watering can down on the wet tiles (world x=982) to give chase."},
+    {"frames": "150-359", "event": "Mira runs the length of the rooftop, closing on the dipping star."},
+    {"frames": "400-442", "event": "Mira leaps and catches the star by its ribbon loop."},
+    {"frames": "466-599", "event": "Landing, rise, and presentation. The star pulses once brighter at the end, as if answering something off-screen."}
+  ],
+  "characterStates": {
+    "mira": {"position": "rooftop terrace, stage x=2818 (final landing spot)", "holding": "paper-star-lantern (two-hand cradle -> presented)", "expressionEnd": "happy, eyes open to viewer", "costume": "mustard coat, backpack on"}
+  },
+  "propStates": {
+    "paper-star-lantern": {"owner": "mira", "state": "caught, glowing, pulse event at final frames"},
+    "watering-can": {"owner": "none (set down)", "state": "resting on tiles at stage x=982, near clothesline pole"},
+    "clothesline": {"state": "empty where the star hung (pivot stage x=1122)"}
+  },
+  "locationStates": {
+    "rooftop-workshop-terrace": {"time": "dawn after rain", "weather": "gusts easing", "puddles": "full"}
+  },
+  "knowledgeChanges": ["Mira learns a loose star can be caught mid-flight (leap works).", "Something answered the star's pulse — unknown to Mira."],
+  "relationshipChanges": [],
+  "resolvedThreads": ["Will Mira catch the star? Yes — f442."],
+  "unresolvedThreads": ["Why did the caught star pulse brighter at the end?", "More festival stars loose on the wind tonight."],
+  "nextEpisodeEntry": {
+    "firstFrameSituation": "Dawn hold: Mira still presenting the pulsing star on the rooftop.",
+    "characterPositions": {"mira": "stage x=2818, facing 3/4 to camera"},
+    "eyelines": {"mira": "to viewer at ep end; next ep opens on her noticing the pulse answer"},
+    "propOwnershipAndState": {"paper-star-lantern": "in Mira's hands, pulsing", "watering-can": "on tiles at x=982 (pickup optional)"},
+    "timeAndWeather": "dawn, wind easing",
+    "soundCarryover": "pad chord D-major ringing from final ring note",
+    "mustPreserve": ["twin-tails + coral bows", "mustard coat", "star grip = ribbon loop", "can left at x=982 unless Mira retrieves it on-screen"]
+  }
+}
