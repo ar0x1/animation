@@ -5,14 +5,14 @@
   "part": 1,
   "title": "The Paper Crane Runaway",
   "previousPartId": null,
-  "nextHook": "A second tiny paper crane unfolds itself in the sunflower pot (f540-585) — the garden is waking up.",
+  "nextHook": "A second tiny paper crane unfolds itself in the sunflower pot (f540-585) \u2014 the garden is waking up.",
   "width": 1080,
   "height": 1920,
   "fps": 30,
   "durationFrames": 600,
   "durationSeconds": 20,
   "canonRevision": "1.0.0",
-  "contentBriefSource": "User: 'Surprise me!' (no prior channel brief in repo/conversation; pilot series invented by explicit request — see audits/implementation-audit-ep001.md)",
+  "contentBriefSource": "User: 'Surprise me!' (no prior channel brief in repo/conversation; pilot series invented by explicit request \u2014 see audits/implementation-audit-ep001.md)",
   "scenes": [
     {
       "id": "scene-01",
@@ -141,6 +141,13 @@
       "poster": "renders/ep-001/final/poster-2d.png",
       "contactSheet": "renders/ep-001/final/contact-sheet-2d.png",
       "renderer": "src/render_2d.py (flat cel, same 600-frame clock + soundtrack)"
+    },
+    "version3d": {
+      "file": "renders/ep-001/final/ep-001-paper-crane-3d.mp4",
+      "poster": "renders/ep-001/final/poster-3d.png",
+      "contactSheet": "renders/ep-001/final/contact-sheet-3d.png",
+      "renderer": "src/render_3d.py (custom smooth-shaded software 3D renderer, Numba rasterizer, ss=2)",
+      "qa": "audits/qa-3d-ep001.md"
     }
   },
   "qa": {

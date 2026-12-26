@@ -45,23 +45,26 @@
     <span class="sub">ep-001 &middot; the paper crane runaway</span>
   </h1>
   <div class="tabs">
-    <button id="tab2d" class="active" type="button">2D &mdash; flat cartoon</button>
+    <button id="tab3d" class="active" type="button">3D &mdash; full 3D</button>
+    <button id="tab2d" type="button">2D &mdash; flat cartoon</button>
     <button id="tab25d" type="button">2.5D &mdash; original</button>
   </div>
   <div class="stage">
-    <video id="v" src="ep-001-paper-crane-2d.mp4" poster="poster-2d.png"
+    <video id="v" src="ep-001-paper-crane-3d.mp4" poster="poster-3d.png"
            autoplay muted loop playsinline controls preload="auto"></video>
     <button id="soundBtn" type="button">&#128266; Play with sound</button>
   </div>
-  <p class="hint">1080&times;1920 &middot; 30 fps &middot; 20 s &middot; same story, two render styles &middot; tap <b>&#128266;</b> for sound</p>
+  <p class="hint">1080&times;1920 &middot; 30 fps &middot; 20 s &middot; same story, three render styles &middot; tap <b>&#128266;</b> for sound</p>
 <script>
   var v = document.getElementById('v');
   var btn = document.getElementById('soundBtn');
+  var t3d = document.getElementById('tab3d');
   var t2d = document.getElementById('tab2d');
   var t25 = document.getElementById('tab25d');
   function load(src, poster, tab) {
     var wasMuted = v.muted;
     v.src = src; v.poster = poster;
+    t3d.classList.toggle('active', tab === '3d');
     t2d.classList.toggle('active', tab === '2d');
     t25.classList.toggle('active', tab === '25d');
     v.muted = wasMuted;
@@ -69,6 +72,7 @@
     v.play();
     if (!wasMuted) btn.classList.add('hidden');
   }
+  t3d.addEventListener('click', function () { load('ep-001-paper-crane-3d.mp4', 'poster-3d.png', '3d'); });
   t2d.addEventListener('click', function () { load('ep-001-paper-crane-2d.mp4', 'poster-2d.png', '2d'); });
   t25.addEventListener('click', function () { load('ep-001-paper-crane.mp4', 'poster.png', '25d'); });
   btn.addEventListener('click', function () {
