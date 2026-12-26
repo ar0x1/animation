@@ -1,0 +1,23 @@
+{
+  "episodeId": "ep-002-storm-warden",
+  "previousEpisodeId": "ep-001-star-catcher",
+  "canonRevisionFrom": "1.0.0",
+  "canonRevisionTo": "1.1.0",
+  "resolvedFromEp001": [
+    "ep-001 hook 'Something answered it' — the star's pulse called the Storm Warden down from the storm (f0 descent, f72 landing).",
+    "Mira's star is no longer just a lantern to catch: in ep-002 she fights with it (orb volley f228-288, shield dome f408-468, charged clash f512)."
+  ],
+  "changes": [
+    "Storm Warden introduced (character-warden.json): 1.22x stature, energy blade, ground-wave attack, ritual bow ending.",
+    "Weather escalation: ep-001 dawn drizzle -> ep-002 full storm with lightning (f35/98/205/330/455), easing to dawn calm by f545+.",
+    "Rooftop damage: glowing cracks at Warden landing (f72) and gold cracks at the f512 clash — the terrace now bears battle marks.",
+    "Mira's star charge capacity established: pulses to 3.0x in a clash and survives; shield dome can be raised but cracks under a ground wave (limits defined)."
+  ],
+  "unresolvedThreads": [
+    "Who sent the Warden — master, storm court, or the sky itself?",
+    "Why a test-by-combat: what does the keeper earn if she passes (the Warden now waits on the rooftop)?",
+    "The star's origin and why its pulse summons guardians.",
+    "Later episodes: more lanterns loose on the wind (carried from ep-001)."
+  ],
+  "nextEpisodeSeed": "The Warden remains on the terrace as a wary ally/sentry; a second pulse — fainter, from far off — hints another star is falling somewhere in the city."
+}

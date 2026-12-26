@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "2.0.0",
+  "episodeId": "ep-002-storm-warden",
+  "status": "conditional-pass",
+  "render": {
+    "sourceRevision": "arena/8d958485-animation (see AUDIT.md; skill installed at .agents/skills/anime-shorts-production)",
+    "renderer": "custom deterministic 2.5D projector + Pillow sprite rig (src/battle_renderer.py, src/battle_character.py, shared src/character.py Head)",
+    "rendererVersion": "Pillow 13.0.0, NumPy 2.4.6, imageio-ffmpeg ffmpeg, Python 3.11.2",
+    "resolution": [1080, 1920],
+    "fps": 30,
+    "expectedFrames": 600,
+    "actualFrames": 600,
+    "durationSeconds": 20.0,
+    "videoCodec": "h264 (High), yuv420p, 12949 kb/s",
+    "audioCodec": "aac LC, 48 kHz stereo, 161 kb/s",
+    "audioSampleRate": 48000
+  },
+  "checks": {
+    "manifestsValidated": true,
+    "deterministicRepeatFrameTest": true,
+    "fullVideoPlaybackReviewed": false,
+    "nativeResolutionDetailsReviewed": true,
+    "motionReviewedNormalSpeed": false,
+    "motionReviewedFrameByFrame": true,
+    "cutBoundariesReviewed": true,
+    "audioListened": false,
+    "exportMetadataVerified": true
+  },
+  "inspectionEvidence": {
+    "decodedMp4FramesChecked": [0, 72, 165, 185, 248, 318, 438, 512, 520, 599],
+    "notes": "All action beats verified on frames decoded from the exported MP4 (not the scene): descent f0, landing f72, reframe f165, dash-whiff f185, orb deflect f248, CQC f318, shield+wave f438, clash flash f512, shockwave f520, calm ending f599.",
+    "frameMd5": "600 video frames decoded, 0 consecutive duplicates (high motion density confirmed numerically)",
+    "loudness": "volumedetect mean_volume -20.5 dBFS, max_volume -0.6 dBFS",
+    "framingScan": "Numeric scan of fighter root screen positions over all 600 frames: tightest margins f160-166 at the shot-1->2 cut (found, camera widened, re-rendered); f165 Warden still ~half out of frame by design (edge-sweep into the dash).",
+    "determinism": "Audio mix sha256 identical across two independent full builds (b74e0b5f...); picture frames are pure functions of frame index (all RNG seeded), spot-checked by duplicate render hash.",
+    "audioSync": "Every SFX cue derives from battle_timeline.EVENT_LIST / LIGHTNING — the same table that places picture FX — so sync is structural, not tuned by ear."
+  },
+  "score": {
+    "story": 10,
+    "character": 14,
+    "motion": 22,
+    "camera": 12,
+    "environment": 8,
+    "sound": 9,
+    "export": 10,
+    "total": 85,
+    "note": "Same total as ep-001 (85) with a different distribution: stronger motion density and beat structure, weaker character finish and one transitional camera moment. Below the 90 target for the same systemic reasons as ep-001 (stylized 2.5D sprite rig limits), not for any sync/spec failure."
+  },
+  "defects": [
+    { "id": "D1", "severity": "minor", "frame": 165, "description": "Warden ~half out of frame for ~0.4 s at the shot-1->2 transition (edge-sweep into the f185 dash). Mira is fully framed after the repair pass." },
+    { "id": "D2", "severity": "minor", "frame": 512, "description": "Clash white-flash wash (2 frames, alpha drops figures to ghosts) is strong by design as an impact accent; silhouettes remain readable." },
+    { "id": "D3", "severity": "minor", "frame": "438-599", "description": "Warden's pale mask face can read as skin/bald at small sizes against the dark armor; the glowing eye slits carry the read." },
+    { "id": "D4", "severity": "minor", "frame": 248, "description": "Orb deflect sparks are small at thumbnail sizes; clear at native 1080x1920." },
+    { "id": "D5", "severity": "minor", "frame": "all", "description": "Simple mitten+thumb hands (fist/open/grip) per rig limits; grips are world-tracked so contact errors stay at zero by construction." },
+    { "id": "D6", "severity": "info", "frame": "all", "description": "Agent reviewed decoded frames, numeric traces and audio statistics; it cannot watch/listen at speed. A human full playback is advisable before locking the episode." }
+  ],
+  "repairs": [
+    "Shot-2 opening camera widened (f150 key -> (1450,992,1500)) after the framing scan found both fighters cropped at f160-166; full re-render.",
+    "Shield dome, clash flash and lightning wash moved onto a composited RGBA overlay — Pillow ignores alpha on RGB surfaces, which had rendered them as solid discs/washes in the first pass.",
+    "Entrance staged onto the midpoint camera (hero +40u, Warden -170u in shot 1) so the descent and landing play inside the frame.",
+    "Shot-2 mid camera keys shifted left 120u so Mira's f318-348 CQC stays framed."
+  ],
+  "criticalFailures": [],
+  "knownLimitations": [
+    "Stylized 2.5D sprite rig: simple hands, flat cel armor panels, procedural cape/hair lag.",
+    "No literal full-speed watch/listen by the agent; picture verified frame-by-frame from the decoded MP4, audio by construction + loudness stats."
+  ],
+  "finalDecision": "CONDITIONAL PASS (85/100, zero critical failures). Ship as draft on the same terms as ep-001; recommend a human full watch/listen before locking."
+}

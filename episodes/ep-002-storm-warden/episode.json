@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "ep-002-storm-warden",
+  "seriesId": "rooftop-star-runner",
+  "part": 2,
+  "title": "Storm Warden",
+  "previousPartId": "ep-001-star-catcher",
+  "nextHook": "The Warden yields but is not defeated: it bows, retracts its blade, and waits — as if testing whether Mira is worthy of the star. Who sent it, and why did the star's pulse call it here? (see continuity-update.json unresolvedThreads).",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationFrames": 600,
+  "durationSeconds": 20,
+  "canonRevision": "1.1.0",
+  "contentBriefSource": "User instruction 2026-12-26: 'make another video of a anime intense battel scene heighly animated' — battle premise chosen by agent as direct continuation of ep-001's ending hook ('Something answered it'). Same series, same skill pipeline, same delivery profile as ep-001.",
+  "scenes": [
+    {
+      "id": "scene-01-storm-rooftop-night",
+      "startFrame": 0,
+      "endFrame": 600,
+      "locationId": "rooftop-workshop-terrace",
+      "timeOfDay": "storm night, heavy rain (same rooftop as ep-001, hours later)",
+      "environmentState": {
+        "wetTiles": true,
+        "puddles": true,
+        "rainIntensityFrames": "0.35 -> 1.0 (f150-440) -> 0.22 (f599)",
+        "lightningFlashFrames": [35, 98, 205, 330, 455]
+      },
+      "shots": [
+        { "$ref": "shot.json#shot-001" },
+        { "$ref": "shot.json#shot-002" },
+        { "$ref": "shot.json#shot-003" }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-001",
+      "startFrame": 0,
+      "endFrame": 150,
+      "dramaticPurpose": "The Storm Warden descends through the rain and lands; Mira looks up, star raised, as its energy blade ignites. Standoff.",
+      "shotSize": "wide",
+      "camera": {
+        "projection": "perspective (FOCAL=1400px)",
+        "path": "Hermite keys (0:(1420,975,1680) -> 72:(1445,970,1560) -> 149:(1470,965,1420)) slow push-in; landing jolt authored at f72"
+      },
+      "keyBeats": [
+        { "frame": 0, "beat": "Warden descending top-right through rain; Mira left, star in hand, looking up" },
+        { "frame": 35, "beat": "lightning flash #1 (distant)" },
+        { "frame": 72, "beat": "Warden lands — ground cracks glow, camera jolt, Mira flinches but holds ground" },
+        { "frame": 92, "beat": "energy blade ignites (ramp f92-122)" },
+        { "frame": 98, "beat": "lightning flash #2" },
+        { "frame": 149, "beat": "cut on the standoff" }
+      ]
+    },
+    {
+      "id": "shot-002",
+      "startFrame": 150,
+      "endFrame": 450,
+      "dramaticPurpose": "The battle: Warden dash-slash whiffs over Mira's duck; orb volley deflected; close-quarters punch/elbow/kick exchange; overhead blade drives a ground wave that Mira shields against.",
+      "shotSize": "medium-wide action",
+      "camera": {
+        "projection": "perspective (FOCAL=1400px)",
+        "path": "authored tracking keys following the clash point (150:(1450,992,1500) -> 185:(1395,1005,1200) dash follow -> 340:(1460,1002,1060) CQC -> 449:(1520,1012,1110)); jolts at f185/318/330/438"
+      },
+      "keyBeats": [
+        { "frame": 185, "beat": "Warden dash-slash (afterimage ghosts + speed lines); Mira ducks under the crescent; skid f188" },
+        { "frame": 228, "beat": "Mira launches orb volley (3 orbs, f228/248/268)" },
+        { "frame": 248, "beat": "orb 1 hits Warden chest guard (deflect burst); orb 2 launches" },
+        { "frame": 268, "beat": "orb 2 deflects off raised guard" },
+        { "frame": 288, "beat": "orb 3 bursts on the Warden's guard arm" },
+        { "frame": 318, "beat": "Mira punch — blocked (hit_block), jolt" },
+        { "frame": 330, "beat": "elbow strike lands; lightning flash #4 same frame" },
+        { "frame": 348, "beat": "Mira spinning kick whiffs as Warden steps back" },
+        { "frame": 380, "beat": "Warden leaps, blade raised overhead (wave_raise)" },
+        { "frame": 405, "beat": "overhead slash drives a ground wave leftward across the tiles" },
+        { "frame": 408, "beat": "Mira raises star-shield dome" },
+        { "frame": 438, "beat": "wave hits the shield — dome ripples and cracks (shield_hit), jolt; Mira driven back" }
+      ]
+    },
+    {
+      "id": "shot-003",
+      "startFrame": 450,
+      "endFrame": 600,
+      "dramaticPurpose": "Mira answers: star charges to full blaze, she dives in, and their weapons clash frame-512. Shockwave. She lands; the rain eases; the Warden bows and retracts its blade — a test passed, not a kill.",
+      "shotSize": "medium -> wide calm",
+      "camera": {
+        "projection": "perspective (FOCAL=1400px)",
+        "path": "keys (450:(1520,1005,1100) -> 512:(1640,950,980) clash push -> 599:(1580,962,935)); clash jolt at f512; slow settle for the calm ending"
+      },
+      "keyBeats": [
+        { "frame": 450, "beat": "shield cracks/fails; Mira's star begins charging (2.1x by f490)" },
+        { "frame": 455, "beat": "lightning flash #5 behind the charge" },
+        { "frame": 468, "beat": "Mira launches into a diving star strike (air peak 232u at f495)" },
+        { "frame": 512, "beat": "CLASH — star vs energy blade at the guard: burst, shockwave rings, 2-frame white flash, gold cracks" },
+        { "frame": 528, "beat": "Mira lands in a three-point crouch, star still blazing (hero_land)" },
+        { "frame": 545, "beat": "Warden kneels/bows; blade retracts (f545-575); rain eases; dawn glow upper right" },
+        { "frame": 599, "beat": "final hold: Mira smiling, star lowered but lit; Warden bowed. Hook: it is waiting, not beaten." }
+      ]
+    }
+  ],
+  "dialogueCues": [],
+  "audioCues": [
+    { "frame": 72, "cue": "warden_land — sub boom + stone crackle" },
+    { "frame": 98, "cue": "thunder (near strike crack)" },
+    { "frame": 185, "cue": "slash_miss whoosh + zing; skid at 188" },
+    { "frame": 228, "cue": "orb_launch x3 (228/248/268) with deflect pings at 248/268/288" },
+    { "frame": 318, "cue": "hit_block thump + metal clang" },
+    { "frame": 330, "cue": "hit_elbow snap" },
+    { "frame": 348, "cue": "kick_whiff whoosh" },
+    { "frame": 380, "cue": "wave_raise rising shimmer" },
+    { "frame": 405, "cue": "wave_slash + ground rumble swell" },
+    { "frame": 438, "cue": "shield_hit resonant clang + boom" },
+    { "frame": 468, "cue": "star charge riser begins (glissando to f512)" },
+    { "frame": 512, "cue": "clash — biggest hit: sub drop, crash, high ping, Am-add9 stab, star sparkle arpeggio" },
+    { "frame": 528, "cue": "hero_land soft thud + splash" },
+    { "frame": 545, "cue": "blade retract servo; warm dawn sting under the calm" },
+    { "frame": "0-599", "cue": "140 BPM synth score (Am-F-C-G), kick/hats from f150; rain bed follows rain_intensity; thunder at 35/98/205/330/455; soft wet foot taps at foot_contacts_battle()" }
+  ],
+  "continuityPreflight": "ep-001 ending hook honored: the star's final pulse is answered. Same rooftop terrace, same Mira rig (battle variant), wet tiles/puddles retained; storm upgraded from drizzle to full rain. Star is now carried as a charged weapon.",
+  "continuityUpdatePath": "episodes/ep-002-storm-warden/continuity-update.json"
+}

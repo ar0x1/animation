@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ep-002-storm-warden",
+  "assets": [
+    {
+      "id": "mix-original-synth-ep002",
+      "title": "Storm Warden ep-002 original synthesized mix (140 BPM score, rain, thunder, battle foley)",
+      "creator": "ep-002 production (project-original synthesis, src/battle_audio.py)",
+      "sourceUrl": "https://github.com/ar0x1/animation (project repository, src/battle_audio.py — generated in-repo, no external recording)",
+      "licenseId": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "localPath": "episodes/ep-002-storm-warden/audio/mix.wav",
+      "sha256": "b74e0b5fb3c181a76a65b8f16a8a3d9c7c84675746e54a7713f4ba84f100a46b",
+      "downloadedAt": "2026-12-26 (generated date; original work, nothing downloaded)",
+      "commercialUseAllowed": true,
+      "derivativesAllowed": true,
+      "sourcePageVerified": true,
+      "attributionRequired": false,
+      "attributionText": "",
+      "durationSeconds": 20.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "notes": "100% original: oscillators + seeded noise only (see src/battle_audio.py). Sync score at 140 BPM, rain bed follows timeline rain_intensity, thunder at LIGHTNING frames, foley timed from battle_timeline.EVENT_LIST (the same list that drives picture FX). No samples, no third-party recordings. Released CC0 by the project to keep the channel workflow rights-clean."
+    }
+  ]
+}

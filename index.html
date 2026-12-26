@@ -1,21 +1,33 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Star-Catcher — ep-001 (20s)</title>
+<title>Storm Warden — ep-002 (20s)</title>
 <style>
-  body{margin:0;background:#141824;color:#f3e9d2;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px 12px 40px}
-  h1{font-size:20px;margin:6px 0 2px} p{opacity:.75;margin:4px 0 14px;font-size:14px;text-align:center;max-width:520px}
-  video{height:min(78vh,760px);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.55);background:#000}
-  .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
-  a.btn{background:#f2a93b;color:#221e34;text-decoration:none;font-weight:650;padding:9px 16px;border-radius:999px;font-size:14px}
-  a.ghost{background:transparent;color:#f3e9d2;border:1px solid #5a6480}
-</style></head><body>
-<h1>⭐ Star-Catcher — ep-001</h1>
-<p>A 20-second rooftop chase: a gust frees Mira's glowing paper star, and she runs it down across the wet tiles. Code-authored 2.5D, original synth audio — no AI image/video generation.</p>
-<video src="episodes/ep-001-star-catcher/star-catcher_ep001.mp4" poster="episodes/ep-001-star-catcher/poster.jpg" controls autoplay muted loop playsinline preload="auto"></video>
-<div class="row">
-  <a class="btn" href="episodes/ep-001-star-catcher/star-catcher_ep001.mp4" download>Download MP4 (1080×1920)</a>
-  <a class="btn ghost" href="episodes/ep-001-star-catcher/contact-sheet.jpg">Contact sheet</a>
-  <a class="btn ghost" href="episodes/ep-001-star-catcher/script.md">Script</a>
-</div>
-</body></html>
+  body { margin:0; background:#10131f; color:#e8ecf5; font-family:system-ui,Segoe UI,Roboto,sans-serif; display:flex; flex-direction:column; align-items:center; padding:24px 12px 40px; }
+  h1 { font-size:24px; margin:4px 0 2px; }
+  p.sub { margin:0 0 16px; color:#9aa7c2; font-size:14px; }
+  video { width:min(420px,94vw); border-radius:14px; box-shadow:0 12px 40px rgba(0,0,0,.55); background:#000; }
+  .links { margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .links a { color:#0d1322; background:#ffd166; padding:9px 16px; border-radius:999px; text-decoration:none; font-weight:600; font-size:14px; }
+  .links a.alt { background:#26314d; color:#dbe6ff; }
+  .spec { margin-top:14px; color:#7d8aa5; font-size:12.5px; text-align:center; line-height:1.6; }
+</style>
+</head>
+<body>
+  <h1>⚔️ Storm Warden — ep-002</h1>
+  <p class="sub">Anime battle short · 20s · the star's pulse is answered · highly animated, fully code-authored 2.5D</p>
+  <video id="player" src="episodes/ep-002-storm-warden/storm-warden_ep002.mp4"
+         poster="episodes/ep-002-storm-warden/poster.jpg"
+         autoplay muted loop controls playsinline preload="auto"></video>
+  <div class="links">
+    <a href="episodes/ep-002-storm-warden/storm-warden_ep002.mp4" download>⬇ Download ep-002 MP4</a>
+    <a class="alt" href="episodes/ep-001-star-catcher/star-catcher_ep001.mp4">▶ Watch ep-001 Star-Catcher</a>
+    <a class="alt" href="episodes/ep-002-storm-warden/contact-sheet.jpg">Contact sheet</a>
+    <a class="alt" href="episodes/ep-002-storm-warden/script.md">Script</a>
+  </div>
+  <p class="spec">1080×1920 · 30 fps · 600 frames · H.264 + AAC 48 kHz · original synthesized score &amp; foley<br>
+  QA: conditional pass 85/100, zero critical failures (see episodes/ep-002-storm-warden/qa-report.json)</p>
+</body>
+</html>

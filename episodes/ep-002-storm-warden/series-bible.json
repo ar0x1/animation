@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.1.0",
+  "seriesId": "rooftop-star-runner",
+  "title": "Rooftop Star Runner",
+  "format": "Vertical 1080x1920, 30 fps, 20 s episodes, dialogue-free action pantomime, code-authored 2.5D (one canonical renderer, deterministic pure-function-of-frame timelines).",
+  "world": {
+    "setting": "A rooftop lantern workshop terrace above a night city. Wet tiles, puddles, clotheslines, torn banners. Weather escalates ep-001 dawn drizzle -> ep-002 storm.",
+    "premise": "Mira keeps paper star lanterns that hold real starlight. The stars are wanted by the sky — and something answers when one pulses."
+  },
+  "cast": {
+    "mira": "Young keeper of the star lanterns. Orange coat, teal twin-tails, expressive surface-attached face. Agile, defensive-first fighter who weaponizes starlight (shields, orbs, a diving star strike) rather than a blade.",
+    "the-star": "A paper star lantern carrying a living charge. Glows, pulses, can be thrown as orbs, raised as a shield, and driven into a clash. Its pulse is a signal something can hear.",
+    "storm-warden": "Armored storm knight (ep-002). Descends from the storm when the star pulses. Fights with an energy blade and ground waves; yields by ritual bow when the keeper proves herself."
+  },
+  "episodes": [
+    { "id": "ep-001-star-catcher", "title": "Star-Catcher", "hook": "Caught star pulses brighter — something answered it." },
+    { "id": "ep-002-storm-warden", "title": "Storm Warden", "hook": "Warden bows, blade retracted — it was a test. Who sent it?" }
+  ],
+  "rules": [
+    "No image/video generation models anywhere in the pipeline; all art is code-authored and deterministic.",
+    "Face features are attached to the head ellipsoid surface and clipped to its true silhouette (never pasted decals).",
+    "Camera and root paths are C1 (Hermite) with authored jolt impulses at impacts; feet use world-space step tracks so planted feet do not slide.",
+    "Audio is 100% original synthesis; every cue is timed from the same EVENT_LIST that drives picture FX."
+  ]
+}

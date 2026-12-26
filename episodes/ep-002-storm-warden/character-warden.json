@@ -1,0 +1,29 @@
+{
+  "characterId": "storm-warden",
+  "seriesId": "rooftop-star-runner",
+  "introducedIn": "ep-002-storm-warden",
+  "role": "Storm knight / guardian construct who answers the star's pulse. Antagonist of the episode, but yields by ritual bow rather than defeat.",
+  "design": {
+    "silhouette": "Tall armored figure (scale 1.22 vs Mira): horned helm with crest fin, horned pauldrons, long segmented cape, chest core-gem. Pale mask face with two glowing cyan eye slits under a brow band; dark blue-grey plate (45,55,84) with cyan trim (120,220,240).",
+    "proportions": { "hipHeight": 405, "torso": 254, "headRx": 78, "headRy": 88, "note": "world units at builder scale (src/battle_character.py PROPS)" },
+    "palette": {
+      "armor": [45, 55, 84],
+      "armorDark": [32, 40, 64],
+      "trim": [120, 220, 240],
+      "cape": [70, 60, 105],
+      "mask": [232, 222, 200],
+      "blade": [170, 230, 255]
+    },
+    "props": {
+      "energyBlade": "grows from right gauntlet; length ramps f92-122 (ignition), held through the battle, retracts f545-575 (the bow). Blade angle/length/glow are timeline functions (battle_timeline.WARD_BLADE).",
+      "chestCore": "gem whose emissive glow tracks battle_timeline.glow(f): 0.55 baseline -> 2.2 at the f512 clash -> 0.55 calm."
+    },
+    "face": "Surface-attached features on the shared ellipsoid Head (src/character.py): glowing eye slits positioned by surf() support points, clipped to the head silhouette mask. No drawn-on sprite face.",
+    "acting": "World-space foot tracks (step_track) — feet plant during guard/strike poses, travel only inside authored dash (f170-205), leap (f362-410) and bow (f528-575) windows. Cape lags root velocity. Helm crest fin sweeps back with speed."
+  },
+  "timeline": {
+    "descent": "air 560u at f0 -> lands f72 (three-point, cracks)",
+    "signatureMoves": ["dash-slash (f185, ghosts)", "guard deflects x3 (f248/268/288)", "overhead ground-wave (f380-438)"],
+    "endState": "kneeling bow, blade retracted, glow dim — present and patient, not destroyed"
+  }
+}
