@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Last Lantern Train — Episode 001</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1f254f 0%, #0d1126 55%, #070914 100%);
+      color: #f6ead4;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    header {
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffefc8;
+    }
+    .meta {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: #c8b8d6;
+    }
+    .player-wrap {
+      width: min(390px, 92vw);
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 206, 122, 0.22);
+      background: #080914;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .badge {
+      font-size: 0.78rem;
+      color: #e6be82;
+      background: rgba(255, 198, 102, 0.12);
+      border: 1px solid rgba(255, 198, 102, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Last Lantern Train</h1>
+    <div class="meta">Episode 001 • 1080×1920 • 30 fps • 20.0s</div>
+  </header>
+
+  <div class="player-wrap">
+    <video src="./the-last-lantern-train.mp4" poster="./poster.png" controls autoplay loop playsinline></video>
+  </div>
+
+  <div class="badge">Code-Only 2.5D Anime • H.264 / AAC 48 kHz</div>
+</body>
+</html>

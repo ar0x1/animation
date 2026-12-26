@@ -1,0 +1,30 @@
+{
+  "seriesId": "lantern-train",
+  "title": "The Last Lantern Train",
+  "genre": "Cozy mystery / twilight fantasy",
+  "tone": "Wistful, atmospheric, hopeful",
+  "targetAspectRatio": "9:16",
+  "resolution": [1080, 1920],
+  "fps": 30,
+  "houseStyle": "2.5D anime, code-authored layered vector art, limited character animation on twos with fluid 30fps camera",
+  "premise": "Every night at the edge of twilight, a ghostly express lit by paper lanterns stops at forgotten coastal platforms to collect unsent messages.",
+  "characters": [
+    {
+      "id": "hana-kisaragi",
+      "name": "Hana Kisaragi",
+      "role": "Night courier",
+      "designRevision": "v1"
+    }
+  ],
+  "locations": [
+    {
+      "id": "kisaragi-platform",
+      "name": "Coastal Platform 7",
+      "timeOfDay": "Deep twilight"
+    }
+  ],
+  "openMysteries": [
+    "Why did the Lantern Train arrive early at Platform 7?",
+    "Where does the train go after Platform Zero?"
+  ]
+}
