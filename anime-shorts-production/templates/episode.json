@@ -1,0 +1,57 @@
+{
+  "id": "ep-001",
+  "seriesId": "original-series",
+  "part": 1,
+  "title": "Episode Title",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationFrames": 1800,
+  "canonRevision": "1.0.0",
+  "previousPartId": null,
+  "nextHook": "",
+  "scenes": [
+    {
+      "id": "scene-001",
+      "startFrame": 0,
+      "endFrame": 1800,
+      "locationId": "location-id",
+      "timeOfDay": "evening",
+      "shots": [
+        {
+          "id": "shot-001",
+          "startFrame": 0,
+          "endFrame": 180,
+          "purpose": "Open with the episode hook.",
+          "shotSize": "close-up",
+          "camera": {
+            "projection": "perspective",
+            "keyframes": [
+              {
+                "frame": 0,
+                "position": [0, 0, 8],
+                "target": [0, 0, 0],
+                "focalLength": 50,
+                "easing": "easeOut"
+              },
+              {
+                "frame": 179,
+                "position": [0, 0, 7.4],
+                "target": [0, 0, 0],
+                "focalLength": 50,
+                "easing": "smooth"
+              }
+            ]
+          },
+          "characterTracks": [],
+          "environmentState": {},
+          "effects": [],
+          "dialogueCueIds": [],
+          "audioCueIds": [],
+          "transitionIn": "cut",
+          "transitionOut": "cut"
+        }
+      ]
+    }
+  ]
+}
