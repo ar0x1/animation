@@ -16,7 +16,13 @@
   }
   h1 { font-size: clamp(15px, 2.4vw, 21px); letter-spacing: .14em; font-weight: 600; text-align: center; }
   h1 .sub { display: block; font-size: .62em; letter-spacing: .3em; color: #e8c87a; margin-top: 5px; font-style: italic; }
-  .stage { position: relative; height: min(78vh, 900px); aspect-ratio: 9 / 16; }
+  .tabs { display: flex; gap: 8px; }
+  .tabs button {
+    background: rgba(255,255,255,.06); color: #cfe0ee; border: 1px solid rgba(255,255,255,.18);
+    padding: 8px 16px; border-radius: 999px; font-size: 14px; cursor: pointer; letter-spacing: .04em;
+  }
+  .tabs button.active { background: #e8c87a; color: #241a10; border-color: #e8c87a; font-weight: 600; }
+  .stage { position: relative; height: min(74vh, 900px); aspect-ratio: 9 / 16; }
   video {
     width: 100%; height: 100%; object-fit: cover; display: block;
     border-radius: 14px; background: #000;
@@ -26,7 +32,7 @@
     position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%);
     background: rgba(20, 16, 28, .82); color: #ffe9b8; border: 1px solid rgba(255,233,184,.45);
     padding: 10px 18px; border-radius: 999px; font-size: 15px; cursor: pointer;
-    backdrop-filter: blur(4px); transition: opacity .3s;
+    backdrop-filter: blur(4px); transition: opacity .3s; white-space: nowrap;
   }
   #soundBtn:hover { background: rgba(58, 44, 24, .9); }
   #soundBtn.hidden { opacity: 0; pointer-events: none; }
@@ -38,15 +44,33 @@
   <h1>NIA OF THE ROOFTOP GARDEN
     <span class="sub">ep-001 &middot; the paper crane runaway</span>
   </h1>
+  <div class="tabs">
+    <button id="tab2d" class="active" type="button">2D &mdash; flat cartoon</button>
+    <button id="tab25d" type="button">2.5D &mdash; original</button>
+  </div>
   <div class="stage">
-    <video id="v" src="ep-001-paper-crane.mp4" poster="poster.png"
+    <video id="v" src="ep-001-paper-crane-2d.mp4" poster="poster-2d.png"
            autoplay muted loop playsinline controls preload="auto"></video>
     <button id="soundBtn" type="button">&#128266; Play with sound</button>
   </div>
-  <p class="hint">1080&times;1920 &middot; 30 fps &middot; 20 s &middot; tap <b>&#128266;</b> for sound, <b>&#9974;</b> (fullscreen) in the controls for full screen</p>
+  <p class="hint">1080&times;1920 &middot; 30 fps &middot; 20 s &middot; same story, two render styles &middot; tap <b>&#128266;</b> for sound</p>
 <script>
   var v = document.getElementById('v');
   var btn = document.getElementById('soundBtn');
+  var t2d = document.getElementById('tab2d');
+  var t25 = document.getElementById('tab25d');
+  function load(src, poster, tab) {
+    var wasMuted = v.muted;
+    v.src = src; v.poster = poster;
+    t2d.classList.toggle('active', tab === '2d');
+    t25.classList.toggle('active', tab === '25d');
+    v.muted = wasMuted;
+    v.currentTime = 0;
+    v.play();
+    if (!wasMuted) btn.classList.add('hidden');
+  }
+  t2d.addEventListener('click', function () { load('ep-001-paper-crane-2d.mp4', 'poster-2d.png', '2d'); });
+  t25.addEventListener('click', function () { load('ep-001-paper-crane.mp4', 'poster.png', '25d'); });
   btn.addEventListener('click', function () {
     v.muted = false;
     v.volume = 1.0;
